@@ -33,6 +33,7 @@ class TestAudiences:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create(self, client: Surge) -> None:
+
         response = client.audiences.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             name="The Family",
@@ -79,6 +80,7 @@ class TestAudiences:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_add_contact(self, client: Surge) -> None:
+
         response = client.audiences.with_raw_response.add_contact(
             audience_id="aud_01j9a43avnfqzbjfch6pygv1td",
             id="ctc_01j9dy8mdzfn3r0e8x1tbdrdrf",
@@ -134,6 +136,7 @@ class TestAudiences:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list_contacts(self, client: Surge) -> None:
+
         response = client.audiences.with_raw_response.list_contacts(
             audience_id="aud_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -183,6 +186,7 @@ class TestAsyncAudiences:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.audiences.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             name="The Family",
@@ -229,6 +233,7 @@ class TestAsyncAudiences:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_add_contact(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.audiences.with_raw_response.add_contact(
             audience_id="aud_01j9a43avnfqzbjfch6pygv1td",
             id="ctc_01j9dy8mdzfn3r0e8x1tbdrdrf",
@@ -284,6 +289,7 @@ class TestAsyncAudiences:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list_contacts(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.audiences.with_raw_response.list_contacts(
             audience_id="aud_01j9a43avnfqzbjfch6pygv1td",
         )

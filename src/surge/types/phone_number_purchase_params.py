@@ -15,6 +15,12 @@ class PhoneNumberPurchaseParams(TypedDict, total=False):
     If provided without type, the type will be inferred.
     """
 
+    country: Literal["US", "CA", "AU"]
+    """ISO country code for inventory.
+
+    AU requires an approved Australia registration and searches mobile numbers only.
+    """
+
     latitude: float
     """Latitude to search for nearby phone numbers.
 
@@ -44,8 +50,9 @@ class PhoneNumberPurchaseParams(TypedDict, total=False):
     When provided, all other search parameters are ignored.
     """
 
-    type: Literal["local", "toll_free"]
-    """Whether the phone number is local or toll-free.
+    type: Literal["local", "toll_free", "mobile"]
+    """Number type to search for.
 
-    Can be omitted if area_code or latitude/longitude are provided.
+    Defaults to mobile for AU. For US and Canada, the type can be inferred from
+    area_code or latitude and longitude.
     """

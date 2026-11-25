@@ -64,6 +64,7 @@ class TestTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create(self, client: Surge) -> None:
+
         response = client.toll_free_campaigns.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             consent_flows=[
@@ -142,6 +143,7 @@ class TestTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.toll_free_campaigns.with_raw_response.retrieve(
             "tfc_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -204,6 +206,7 @@ class TestTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_update(self, client: Surge) -> None:
+
         response = client.toll_free_campaigns.with_raw_response.update(
             campaign_id="tfc_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -256,6 +259,7 @@ class TestTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.toll_free_campaigns.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -337,6 +341,7 @@ class TestAsyncTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.toll_free_campaigns.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             consent_flows=[
@@ -415,6 +420,7 @@ class TestAsyncTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.toll_free_campaigns.with_raw_response.retrieve(
             "tfc_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -477,6 +483,7 @@ class TestAsyncTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.toll_free_campaigns.with_raw_response.update(
             campaign_id="tfc_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -529,6 +536,7 @@ class TestAsyncTollFreeCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.toll_free_campaigns.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )

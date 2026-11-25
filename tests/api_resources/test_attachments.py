@@ -28,6 +28,7 @@ class TestAttachments:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_get_file(self, client: Surge) -> None:
+
         response = client.attachments.with_raw_response.get_file(
             "att_01kfyc9dgdec1avkgs7tng8htg",
         )
@@ -76,6 +77,7 @@ class TestAsyncAttachments:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_get_file(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.attachments.with_raw_response.get_file(
             "att_01kfyc9dgdec1avkgs7tng8htg",
         )

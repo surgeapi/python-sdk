@@ -64,6 +64,7 @@ class TestCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create_overload_1(self, client: Surge) -> None:
+
         response = client.campaigns.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             consent_flow="When customers bring in their car for service, they will fill out this web form for intake: https://fastauto.shop/bp108c In it they can choose to opt in to text message notifications. If they choose to opt in, we will send them notifications to let them know if our mechanics find issues and once the car is ready to go, as well as links to invoices and to leave us feedback.",
@@ -140,6 +141,7 @@ class TestCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create_overload_2(self, client: Surge) -> None:
+
         response = client.campaigns.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             tcr_id="CABCDE1",
@@ -185,6 +187,7 @@ class TestCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.campaigns.with_raw_response.retrieve(
             "cpn_01k0qczvhbet4azgn5xm2ccfst",
         )
@@ -244,6 +247,7 @@ class TestCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_update(self, client: Surge) -> None:
+
         response = client.campaigns.with_raw_response.update(
             id="cpn_01k0qczvhbet4azgn5xm2ccfst",
         )
@@ -296,6 +300,7 @@ class TestCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.campaigns.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -338,6 +343,7 @@ class TestCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_resend_brand_verification_message(self, client: Surge) -> None:
+
         response = client.campaigns.with_raw_response.resend_brand_verification_message(
             "acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -418,6 +424,7 @@ class TestAsyncCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create_overload_1(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.campaigns.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             consent_flow="When customers bring in their car for service, they will fill out this web form for intake: https://fastauto.shop/bp108c In it they can choose to opt in to text message notifications. If they choose to opt in, we will send them notifications to let them know if our mechanics find issues and once the car is ready to go, as well as links to invoices and to leave us feedback.",
@@ -494,6 +501,7 @@ class TestAsyncCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create_overload_2(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.campaigns.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             tcr_id="CABCDE1",
@@ -539,6 +547,7 @@ class TestAsyncCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.campaigns.with_raw_response.retrieve(
             "cpn_01k0qczvhbet4azgn5xm2ccfst",
         )
@@ -598,6 +607,7 @@ class TestAsyncCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.campaigns.with_raw_response.update(
             id="cpn_01k0qczvhbet4azgn5xm2ccfst",
         )
@@ -650,6 +660,7 @@ class TestAsyncCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.campaigns.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -692,6 +703,7 @@ class TestAsyncCampaigns:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_resend_brand_verification_message(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.campaigns.with_raw_response.resend_brand_verification_message(
             "acct_01j9a43avnfqzbjfch6pygv1td",
         )

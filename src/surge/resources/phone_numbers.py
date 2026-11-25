@@ -195,11 +195,11 @@ class PhoneNumbersResource(SyncAPIResource):
         self,
         account_id: str,
         *,
-        type: Literal["local", "toll_free"],
         after: str | Omit = omit,
         area_code: str | Omit = omit,
         before: str | Omit = omit,
-        country: Literal["US", "CA"] | Omit = omit,
+        country: Literal["US", "CA", "AU"] | Omit = omit,
+        type: Literal["local", "toll_free", "mobile"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -210,21 +210,25 @@ class PhoneNumbersResource(SyncAPIResource):
         """
         Browse purchasable phone numbers from Surge inventory before buying.
 
+        Use country=AU to browse Australian mobile numbers with an approved Australia
+        registration.
+
         Pagination cursors are always null for now.
 
         Args:
           account_id: The account ID to list available phone numbers for.
 
-          type: Whether to search for local or toll-free numbers.
-
           after: Cursor for forward pagination. Use the next_cursor from a previous response.
 
-          area_code: Filter by 3-digit area code.
+          area_code: Filter by 3-digit area code for US and Canadian numbers.
 
           before: Cursor for backward pagination. Use the previous_cursor from a previous
               response.
 
           country: ISO country code to search in.
+
+          type: Number type to search for. For US and Canada, specify local or toll_free, or
+              supply an area code to infer the type. Defaults to mobile for AU.
 
           extra_headers: Send extra headers
 
@@ -246,11 +250,11 @@ class PhoneNumbersResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
-                        "type": type,
                         "after": after,
                         "area_code": area_code,
                         "before": before,
                         "country": country,
+                        "type": type,
                     },
                     phone_number_list_available_numbers_params.PhoneNumberListAvailableNumbersParams,
                 ),
@@ -263,12 +267,13 @@ class PhoneNumbersResource(SyncAPIResource):
         account_id: str,
         *,
         area_code: str | Omit = omit,
+        country: Literal["US", "CA", "AU"] | Omit = omit,
         latitude: float | Omit = omit,
         longitude: float | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
         name: str | Omit = omit,
         phone_number: str | Omit = omit,
-        type: Literal["local", "toll_free"] | Omit = omit,
+        type: Literal["local", "toll_free", "mobile"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -289,6 +294,9 @@ class PhoneNumbersResource(SyncAPIResource):
           area_code: The desired area code for this phone number. If provided without type, the type
               will be inferred.
 
+          country: ISO country code for inventory. AU requires an approved Australia registration
+              and searches mobile numbers only.
+
           latitude: Latitude to search for nearby phone numbers. Must be used with longitude. If
               provided without type, type will be inferred as 'local'.
 
@@ -303,8 +311,8 @@ class PhoneNumbersResource(SyncAPIResource):
           phone_number: The exact phone number to purchase in E.164 format. When provided, all other
               search parameters are ignored.
 
-          type: Whether the phone number is local or toll-free. Can be omitted if area_code or
-              latitude/longitude are provided.
+          type: Number type to search for. Defaults to mobile for AU. For US and Canada, the
+              type can be inferred from area_code or latitude and longitude.
 
           extra_headers: Send extra headers
 
@@ -321,6 +329,7 @@ class PhoneNumbersResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "area_code": area_code,
+                    "country": country,
                     "latitude": latitude,
                     "longitude": longitude,
                     "metadata": metadata,
@@ -536,11 +545,11 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         self,
         account_id: str,
         *,
-        type: Literal["local", "toll_free"],
         after: str | Omit = omit,
         area_code: str | Omit = omit,
         before: str | Omit = omit,
-        country: Literal["US", "CA"] | Omit = omit,
+        country: Literal["US", "CA", "AU"] | Omit = omit,
+        type: Literal["local", "toll_free", "mobile"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -551,21 +560,25 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         """
         Browse purchasable phone numbers from Surge inventory before buying.
 
+        Use country=AU to browse Australian mobile numbers with an approved Australia
+        registration.
+
         Pagination cursors are always null for now.
 
         Args:
           account_id: The account ID to list available phone numbers for.
 
-          type: Whether to search for local or toll-free numbers.
-
           after: Cursor for forward pagination. Use the next_cursor from a previous response.
 
-          area_code: Filter by 3-digit area code.
+          area_code: Filter by 3-digit area code for US and Canadian numbers.
 
           before: Cursor for backward pagination. Use the previous_cursor from a previous
               response.
 
           country: ISO country code to search in.
+
+          type: Number type to search for. For US and Canada, specify local or toll_free, or
+              supply an area code to infer the type. Defaults to mobile for AU.
 
           extra_headers: Send extra headers
 
@@ -587,11 +600,11 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
-                        "type": type,
                         "after": after,
                         "area_code": area_code,
                         "before": before,
                         "country": country,
+                        "type": type,
                     },
                     phone_number_list_available_numbers_params.PhoneNumberListAvailableNumbersParams,
                 ),
@@ -604,12 +617,13 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         account_id: str,
         *,
         area_code: str | Omit = omit,
+        country: Literal["US", "CA", "AU"] | Omit = omit,
         latitude: float | Omit = omit,
         longitude: float | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
         name: str | Omit = omit,
         phone_number: str | Omit = omit,
-        type: Literal["local", "toll_free"] | Omit = omit,
+        type: Literal["local", "toll_free", "mobile"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -630,6 +644,9 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
           area_code: The desired area code for this phone number. If provided without type, the type
               will be inferred.
 
+          country: ISO country code for inventory. AU requires an approved Australia registration
+              and searches mobile numbers only.
+
           latitude: Latitude to search for nearby phone numbers. Must be used with longitude. If
               provided without type, type will be inferred as 'local'.
 
@@ -644,8 +661,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
           phone_number: The exact phone number to purchase in E.164 format. When provided, all other
               search parameters are ignored.
 
-          type: Whether the phone number is local or toll-free. Can be omitted if area_code or
-              latitude/longitude are provided.
+          type: Number type to search for. Defaults to mobile for AU. For US and Canada, the
+              type can be inferred from area_code or latitude and longitude.
 
           extra_headers: Send extra headers
 
@@ -662,6 +679,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "area_code": area_code,
+                    "country": country,
                     "latitude": latitude,
                     "longitude": longitude,
                     "metadata": metadata,

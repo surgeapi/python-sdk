@@ -45,6 +45,7 @@ class TestBlasts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create(self, client: Surge) -> None:
+
         response = client.blasts.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -109,6 +110,7 @@ class TestAsyncBlasts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.blasts.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )

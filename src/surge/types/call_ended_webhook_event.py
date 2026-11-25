@@ -28,12 +28,14 @@ class Data(BaseModel):
     """When the call was initiated"""
 
     status: Literal[
-        "busy", "canceled", "completed", "failed", "in_progress", "missed", "no_answer", "queued", "ringing"
+        "blocked", "busy", "canceled", "completed", "failed", "in_progress", "missed", "no_answer", "queued", "ringing"
     ]
     """The status of the call.
 
-    For inbound embedded-phone calls, `no_answer` means no embedded user answered,
-    even if the caller reached voicemail.
+    `blocked` means the account's blocked contacts list rejected the caller before
+    answering, with zero duration and zero billable minutes. For inbound
+    embedded-phone calls, `no_answer` means no embedded user answered, even if the
+    caller reached voicemail.
     """
 
     from_: Optional[str] = FieldInfo(alias="from", default=None)
