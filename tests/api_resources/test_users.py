@@ -41,7 +41,7 @@ class TestUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
@@ -146,7 +146,7 @@ class TestUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
@@ -363,7 +363,7 @@ class TestAsyncUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
@@ -468,7 +468,7 @@ class TestAsyncUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 

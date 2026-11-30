@@ -22,7 +22,7 @@ class BlastCreateParams(TypedDict, total=False):
     """Deprecated. Use `to` instead."""
 
     from_: Annotated[str, PropertyInfo(alias="from")]
-    """The phone number from which to send the blast.
+    """The sender for the blast.
 
     This can be either the phone number in E.164 format or a Surge phone number id.
     If not provided, the account's default phone number is used.

@@ -77,6 +77,7 @@ class TestPhoneNumbers:
     def test_method_update_with_all_params(self, client: Surge) -> None:
         phone_number = client.phone_numbers.update(
             id="pn_01jsjwe4d9fx3tpymgtg958d9w",
+            caller_id_name_id="cin_01jsjwe4d9fx3tpymgtg958d9w",
             campaign_id="cpn_01jjnn7s0zfx5tdcsxjfy93et2",
             metadata={"location": "Downtown store"},
             name="Letty's Main Line",
@@ -391,6 +392,7 @@ class TestAsyncPhoneNumbers:
     async def test_method_update_with_all_params(self, async_client: AsyncSurge) -> None:
         phone_number = await async_client.phone_numbers.update(
             id="pn_01jsjwe4d9fx3tpymgtg958d9w",
+            caller_id_name_id="cin_01jsjwe4d9fx3tpymgtg958d9w",
             campaign_id="cpn_01jjnn7s0zfx5tdcsxjfy93et2",
             metadata={"location": "Downtown store"},
             name="Letty's Main Line",

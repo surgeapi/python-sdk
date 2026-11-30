@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, Optional
 from typing_extensions import Literal
 
 import httpx
@@ -90,6 +90,7 @@ class PhoneNumbersResource(SyncAPIResource):
         self,
         id: str,
         *,
+        caller_id_name_id: Optional[str] | Omit = omit,
         campaign_id: str | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
         name: str | Omit = omit,
@@ -105,6 +106,10 @@ class PhoneNumbersResource(SyncAPIResource):
 
         Args:
           id: The ID of the phone number to update.
+
+          caller_id_name_id: The outbound caller ID name registration ID (`cin_...`) from the same account.
+              Use null to clear the assignment. Assignment requires an eligible local number
+              that is active, fully provisioned, and unreleased.
 
           campaign_id: Campaign ID to attach this number to (`cpn_...`).
 
@@ -126,6 +131,7 @@ class PhoneNumbersResource(SyncAPIResource):
             path_template("/phone_numbers/{id}", id=id),
             body=maybe_transform(
                 {
+                    "caller_id_name_id": caller_id_name_id,
                     "campaign_id": campaign_id,
                     "metadata": metadata,
                     "name": name,
@@ -440,6 +446,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         self,
         id: str,
         *,
+        caller_id_name_id: Optional[str] | Omit = omit,
         campaign_id: str | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
         name: str | Omit = omit,
@@ -455,6 +462,10 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
 
         Args:
           id: The ID of the phone number to update.
+
+          caller_id_name_id: The outbound caller ID name registration ID (`cin_...`) from the same account.
+              Use null to clear the assignment. Assignment requires an eligible local number
+              that is active, fully provisioned, and unreleased.
 
           campaign_id: Campaign ID to attach this number to (`cpn_...`).
 
@@ -476,6 +487,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
             path_template("/phone_numbers/{id}", id=id),
             body=await async_maybe_transform(
                 {
+                    "caller_id_name_id": caller_id_name_id,
                     "campaign_id": campaign_id,
                     "metadata": metadata,
                     "name": name,
