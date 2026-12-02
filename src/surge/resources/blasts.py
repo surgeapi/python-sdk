@@ -73,9 +73,9 @@ class BlastsResource(SyncAPIResource):
 
           contacts: Deprecated. Use `to` instead.
 
-          from_: The phone number from which to send the blast. This can be either the phone
-              number in E.164 format or a Surge phone number id. If not provided, the
-              account's default phone number is used.
+          from_: The sender for the blast. This can be either the phone number in E.164 format or
+              a Surge phone number id. If not provided, the account's default phone number is
+              used.
 
           name: Optional name for the blast.
 
@@ -167,9 +167,9 @@ class AsyncBlastsResource(AsyncAPIResource):
 
           contacts: Deprecated. Use `to` instead.
 
-          from_: The phone number from which to send the blast. This can be either the phone
-              number in E.164 format or a Surge phone number id. If not provided, the
-              account's default phone number is used.
+          from_: The sender for the blast. This can be either the phone number in E.164 format or
+              a Surge phone number id. If not provided, the account's default phone number is
+              used.
 
           name: Optional name for the blast.
 

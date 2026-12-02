@@ -32,6 +32,7 @@ class TestPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.phone_numbers.with_raw_response.retrieve(
             "pn_01jsjwe4d9fx3tpymgtg958d9w",
         )
@@ -76,6 +77,7 @@ class TestPhoneNumbers:
     def test_method_update_with_all_params(self, client: Surge) -> None:
         phone_number = client.phone_numbers.update(
             id="pn_01jsjwe4d9fx3tpymgtg958d9w",
+            caller_id_name_id="cin_01jsjwe4d9fx3tpymgtg958d9w",
             campaign_id="cpn_01jjnn7s0zfx5tdcsxjfy93et2",
             metadata={"location": "Downtown store"},
             name="Letty's Main Line",
@@ -85,6 +87,7 @@ class TestPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_update(self, client: Surge) -> None:
+
         response = client.phone_numbers.with_raw_response.update(
             id="pn_01jsjwe4d9fx3tpymgtg958d9w",
         )
@@ -137,6 +140,7 @@ class TestPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.phone_numbers.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -173,7 +177,6 @@ class TestPhoneNumbers:
     def test_method_list_available_numbers(self, client: Surge) -> None:
         phone_number = client.phone_numbers.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
         )
         assert_matches_type(SyncCursor[PhoneNumberListAvailableNumbersResponse], phone_number, path=["response"])
 
@@ -182,20 +185,20 @@ class TestPhoneNumbers:
     def test_method_list_available_numbers_with_all_params(self, client: Surge) -> None:
         phone_number = client.phone_numbers.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
             after="after",
             area_code="801",
             before="before",
             country="US",
+            type="local",
         )
         assert_matches_type(SyncCursor[PhoneNumberListAvailableNumbersResponse], phone_number, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list_available_numbers(self, client: Surge) -> None:
+
         response = client.phone_numbers.with_raw_response.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
         )
 
         assert response.is_closed is True
@@ -208,7 +211,6 @@ class TestPhoneNumbers:
     def test_streaming_response_list_available_numbers(self, client: Surge) -> None:
         with client.phone_numbers.with_streaming_response.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -224,7 +226,6 @@ class TestPhoneNumbers:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.phone_numbers.with_raw_response.list_available_numbers(
                 account_id="",
-                type="local",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -241,6 +242,7 @@ class TestPhoneNumbers:
         phone_number = client.phone_numbers.purchase(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             area_code="801",
+            country="US",
             latitude=40.7128,
             longitude=-74.006,
             metadata={"foo": "string"},
@@ -253,6 +255,7 @@ class TestPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_purchase(self, client: Surge) -> None:
+
         response = client.phone_numbers.with_raw_response.purchase(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -295,6 +298,7 @@ class TestPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_release(self, client: Surge) -> None:
+
         response = client.phone_numbers.with_raw_response.release(
             "pn_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -343,6 +347,7 @@ class TestAsyncPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.phone_numbers.with_raw_response.retrieve(
             "pn_01jsjwe4d9fx3tpymgtg958d9w",
         )
@@ -387,6 +392,7 @@ class TestAsyncPhoneNumbers:
     async def test_method_update_with_all_params(self, async_client: AsyncSurge) -> None:
         phone_number = await async_client.phone_numbers.update(
             id="pn_01jsjwe4d9fx3tpymgtg958d9w",
+            caller_id_name_id="cin_01jsjwe4d9fx3tpymgtg958d9w",
             campaign_id="cpn_01jjnn7s0zfx5tdcsxjfy93et2",
             metadata={"location": "Downtown store"},
             name="Letty's Main Line",
@@ -396,6 +402,7 @@ class TestAsyncPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.phone_numbers.with_raw_response.update(
             id="pn_01jsjwe4d9fx3tpymgtg958d9w",
         )
@@ -448,6 +455,7 @@ class TestAsyncPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.phone_numbers.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -484,7 +492,6 @@ class TestAsyncPhoneNumbers:
     async def test_method_list_available_numbers(self, async_client: AsyncSurge) -> None:
         phone_number = await async_client.phone_numbers.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
         )
         assert_matches_type(AsyncCursor[PhoneNumberListAvailableNumbersResponse], phone_number, path=["response"])
 
@@ -493,20 +500,20 @@ class TestAsyncPhoneNumbers:
     async def test_method_list_available_numbers_with_all_params(self, async_client: AsyncSurge) -> None:
         phone_number = await async_client.phone_numbers.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
             after="after",
             area_code="801",
             before="before",
             country="US",
+            type="local",
         )
         assert_matches_type(AsyncCursor[PhoneNumberListAvailableNumbersResponse], phone_number, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list_available_numbers(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.phone_numbers.with_raw_response.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
         )
 
         assert response.is_closed is True
@@ -519,7 +526,6 @@ class TestAsyncPhoneNumbers:
     async def test_streaming_response_list_available_numbers(self, async_client: AsyncSurge) -> None:
         async with async_client.phone_numbers.with_streaming_response.list_available_numbers(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
-            type="local",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -535,7 +541,6 @@ class TestAsyncPhoneNumbers:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.phone_numbers.with_raw_response.list_available_numbers(
                 account_id="",
-                type="local",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -552,6 +557,7 @@ class TestAsyncPhoneNumbers:
         phone_number = await async_client.phone_numbers.purchase(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             area_code="801",
+            country="US",
             latitude=40.7128,
             longitude=-74.006,
             metadata={"foo": "string"},
@@ -564,6 +570,7 @@ class TestAsyncPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_purchase(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.phone_numbers.with_raw_response.purchase(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -606,6 +613,7 @@ class TestAsyncPhoneNumbers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_release(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.phone_numbers.with_raw_response.release(
             "pn_01j9a43avnfqzbjfch6pygv1td",
         )

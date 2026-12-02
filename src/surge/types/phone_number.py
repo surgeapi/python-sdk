@@ -40,7 +40,16 @@ class PhoneNumber(BaseModel):
     """A human-readable name for the phone number"""
 
     number: str
-    """The phone number in E.164 format"""
+    """
+    The sender address: an E.164 phone number, a short code, or an alphanumeric
+    sender ID.
+    """
 
-    type: Literal["local", "short_code", "toll_free"]
-    """Whether the phone number is local, toll-free, or short code"""
+    type: Literal["alphanumeric", "local", "short_code", "toll_free"]
+    """Whether the phone number is alphanumeric, local, short code, or toll-free"""
+
+    caller_id_name_id: Optional[str] = None
+    """
+    In phone number API responses, the outbound caller ID name registration ID
+    (`cin_...`), or null if unassigned.
+    """

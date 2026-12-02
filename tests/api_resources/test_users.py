@@ -41,13 +41,14 @@ class TestUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create(self, client: Surge) -> None:
+
         response = client.users.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             first_name="Brian",
@@ -93,6 +94,7 @@ class TestUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.users.with_raw_response.retrieve(
             "usr_01j9dwavghe1ttppewekjjkfrx",
         )
@@ -144,13 +146,14 @@ class TestUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_update(self, client: Surge) -> None:
+
         response = client.users.with_raw_response.update(
             id="usr_01j9dwavghe1ttppewekjjkfrx",
             first_name="Brian",
@@ -206,6 +209,7 @@ class TestUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.users.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -248,6 +252,7 @@ class TestUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_delete(self, client: Surge) -> None:
+
         response = client.users.with_raw_response.delete(
             "usr_01j9dwavghe1ttppewekjjkfrx",
         )
@@ -300,6 +305,7 @@ class TestUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create_token(self, client: Surge) -> None:
+
         response = client.users.with_raw_response.create_token(
             user_id="usr_01jymgdfrpec2asc5m0z3a6fr9",
         )
@@ -357,13 +363,14 @@ class TestAsyncUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.users.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             first_name="Brian",
@@ -409,6 +416,7 @@ class TestAsyncUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.users.with_raw_response.retrieve(
             "usr_01j9dwavghe1ttppewekjjkfrx",
         )
@@ -460,13 +468,14 @@ class TestAsyncUsers:
                 "email": "boconner@toretti.family",
                 "user_id": "1234",
             },
-            photo_url="https://toretti.family/people/brian.jpg",
+            photo_url="https://images.example.com/avatars/brian.jpg",
         )
         assert_matches_type(User, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.users.with_raw_response.update(
             id="usr_01j9dwavghe1ttppewekjjkfrx",
             first_name="Brian",
@@ -522,6 +531,7 @@ class TestAsyncUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.users.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -564,6 +574,7 @@ class TestAsyncUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.users.with_raw_response.delete(
             "usr_01j9dwavghe1ttppewekjjkfrx",
         )
@@ -616,6 +627,7 @@ class TestAsyncUsers:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create_token(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.users.with_raw_response.create_token(
             user_id="usr_01jymgdfrpec2asc5m0z3a6fr9",
         )

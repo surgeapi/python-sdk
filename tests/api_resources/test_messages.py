@@ -55,6 +55,7 @@ class TestMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create_overload_1(self, client: Surge) -> None:
+
         response = client.messages.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             conversation={"contact": {"phone_number": "+18015551234"}},
@@ -116,6 +117,7 @@ class TestMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create_overload_2(self, client: Surge) -> None:
+
         response = client.messages.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             to="+18015551234",
@@ -161,6 +163,7 @@ class TestMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.messages.with_raw_response.retrieve(
             "msg_01j9e0m1m6fc38gsv2vkfqgzz2",
         )
@@ -213,6 +216,7 @@ class TestMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.messages.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -286,6 +290,7 @@ class TestAsyncMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create_overload_1(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.messages.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             conversation={"contact": {"phone_number": "+18015551234"}},
@@ -347,6 +352,7 @@ class TestAsyncMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create_overload_2(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.messages.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             to="+18015551234",
@@ -392,6 +398,7 @@ class TestAsyncMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.messages.with_raw_response.retrieve(
             "msg_01j9e0m1m6fc38gsv2vkfqgzz2",
         )
@@ -444,6 +451,7 @@ class TestAsyncMessages:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.messages.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )

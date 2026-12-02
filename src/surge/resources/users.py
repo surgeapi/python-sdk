@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, Optional
 
 import httpx
 
@@ -52,7 +52,7 @@ class UsersResource(SyncAPIResource):
         first_name: str,
         last_name: str | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
-        photo_url: str | Omit = omit,
+        photo_url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -72,7 +72,8 @@ class UsersResource(SyncAPIResource):
 
           metadata: Set of key-value pairs that will be stored with the object.
 
-          photo_url: URL of a photo to be used as the user's avatar.
+          photo_url: HTTPS URL on port 443 with a public host and no credentials. Set to null to
+              clear the user's avatar.
 
           extra_headers: Send extra headers
 
@@ -143,7 +144,7 @@ class UsersResource(SyncAPIResource):
         first_name: str,
         last_name: str | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
-        photo_url: str | Omit = omit,
+        photo_url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -154,6 +155,10 @@ class UsersResource(SyncAPIResource):
         """
         Updates an existing User object.
 
+        This endpoint validates every submitted `photo_url`, including a URL already
+        stored on the user. Omit `photo_url` to keep the current avatar when you update
+        other fields. Send `null` to clear it.
+
         Args:
           id: The ID of the user to update.
 
@@ -163,7 +168,8 @@ class UsersResource(SyncAPIResource):
 
           metadata: Set of key-value pairs that will be stored with the object.
 
-          photo_url: URL of a photo to be used as the user's avatar.
+          photo_url: HTTPS URL on port 443 with a public host and no credentials. Set to null to
+              clear the user's avatar.
 
           extra_headers: Send extra headers
 
@@ -364,7 +370,7 @@ class AsyncUsersResource(AsyncAPIResource):
         first_name: str,
         last_name: str | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
-        photo_url: str | Omit = omit,
+        photo_url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -384,7 +390,8 @@ class AsyncUsersResource(AsyncAPIResource):
 
           metadata: Set of key-value pairs that will be stored with the object.
 
-          photo_url: URL of a photo to be used as the user's avatar.
+          photo_url: HTTPS URL on port 443 with a public host and no credentials. Set to null to
+              clear the user's avatar.
 
           extra_headers: Send extra headers
 
@@ -455,7 +462,7 @@ class AsyncUsersResource(AsyncAPIResource):
         first_name: str,
         last_name: str | Omit = omit,
         metadata: Dict[str, str] | Omit = omit,
-        photo_url: str | Omit = omit,
+        photo_url: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -466,6 +473,10 @@ class AsyncUsersResource(AsyncAPIResource):
         """
         Updates an existing User object.
 
+        This endpoint validates every submitted `photo_url`, including a URL already
+        stored on the user. Omit `photo_url` to keep the current avatar when you update
+        other fields. Send `null` to clear it.
+
         Args:
           id: The ID of the user to update.
 
@@ -475,7 +486,8 @@ class AsyncUsersResource(AsyncAPIResource):
 
           metadata: Set of key-value pairs that will be stored with the object.
 
-          photo_url: URL of a photo to be used as the user's avatar.
+          photo_url: HTTPS URL on port 443 with a public host and no credentials. Set to null to
+              clear the user's avatar.
 
           extra_headers: Send extra headers
 

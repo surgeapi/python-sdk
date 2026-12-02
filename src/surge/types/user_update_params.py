@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, Optional
 from typing_extensions import Required, TypedDict
 
 __all__ = ["UserUpdateParams"]
@@ -18,5 +18,8 @@ class UserUpdateParams(TypedDict, total=False):
     metadata: Dict[str, str]
     """Set of key-value pairs that will be stored with the object."""
 
-    photo_url: str
-    """URL of a photo to be used as the user's avatar."""
+    photo_url: Optional[str]
+    """HTTPS URL on port 443 with a public host and no credentials.
+
+    Set to null to clear the user's avatar.
+    """

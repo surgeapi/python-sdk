@@ -2,14 +2,18 @@
 
 ## [0.30.0](https://github.com/surgeapi/python-sdk/compare/v0.29.0...v0.30.0) (2026-11-13)
 
-
 ### ⚠ BREAKING CHANGES
 
-* **deps:** require Python 3.11 or later. ([#51](https://github.com/surgeapi/python-sdk/pull/51))
+* **api:** Rename the toll-free consent-flow models and parameter types to use names based on the consent method. ([#53](https://github.com/surgeapi/python-sdk/pull/53))
+* **deps:** Require Python 3.11 or later. ([#51](https://github.com/surgeapi/python-sdk/pull/51))
+
+### Features
+
+* **api:** Add blocked contacts and account usage methods, caller ID name fields, and call-flow webhook types. ([#53](https://github.com/surgeapi/python-sdk/pull/53))
 
 ### Bug Fixes
 
-* **deps:** require patched runtime dependencies and update development dependencies. ([#51](https://github.com/surgeapi/python-sdk/pull/51))
+* **deps:** Use patched runtime dependencies and updated Python generator defaults. ([#51](https://github.com/surgeapi/python-sdk/pull/51), [#53](https://github.com/surgeapi/python-sdk/pull/53))
 
 ## [0.29.0](https://github.com/surgeapi/python-sdk/compare/v0.28.0...v0.29.0) (2026-11-03)
 
