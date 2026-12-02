@@ -36,10 +36,13 @@ class ConversationPhoneNumber(BaseModel):
     """A human-readable name for the phone number"""
 
     number: str
-    """The canonical format of the phone number."""
+    """
+    The sender address: an E.164 phone number, a short code, or an alphanumeric
+    sender ID.
+    """
 
-    type: Literal["local", "toll_free", "short_code", "demo"]
-    """Whether the phone number is local, toll-free, or short code"""
+    type: Literal["alphanumeric", "demo", "local", "short_code", "toll_free"]
+    """Whether the phone number is alphanumeric, demo, local, short code, or toll-free"""
 
 
 class Conversation(BaseModel):

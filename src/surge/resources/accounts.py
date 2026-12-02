@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import List, Union, Optional
+from datetime import datetime
 from typing_extensions import Literal
 
 import httpx
 
-from ..types import account_list_params, account_create_params, account_update_params, account_retrieve_status_params
+from ..types import (
+    account_list_params,
+    account_create_params,
+    account_update_params,
+    account_retrieve_usage_params,
+    account_retrieve_status_params,
+)
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -21,6 +28,7 @@ from .._response import (
 from ..pagination import SyncCursor, AsyncCursor
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.account import Account
+from ..types.account_usage import AccountUsage
 from ..types.account_status import AccountStatus
 
 __all__ = ["AccountsResource", "AsyncAccountsResource"]
@@ -337,6 +345,63 @@ class AccountsResource(SyncAPIResource):
             cast_to=AccountStatus,
         )
 
+    def retrieve_usage(
+        self,
+        account_id: str,
+        *,
+        end_time: Union[str, datetime],
+        start_time: Union[str, datetime],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AccountUsage:
+        """
+        Returns priced usage for an account between `start_time` (inclusive) and
+        `end_time` (exclusive).
+
+        Both times must be whole UTC minutes and must fall within the last year. The
+        window may span at most 90 days. Prices use the project's current plan rates.
+        Phone number, campaign, and recording storage charges are included when their
+        billing time falls in the window.
+
+        Args:
+          account_id: ID of the account.
+
+          end_time: Exclusive end of the window. Must be a whole UTC minute.
+
+          start_time: Inclusive start of the window. Must be a whole UTC minute.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return self._get(
+            path_template("/accounts/{account_id}/usage", account_id=account_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "end_time": end_time,
+                        "start_time": start_time,
+                    },
+                    account_retrieve_usage_params.AccountRetrieveUsageParams,
+                ),
+            ),
+            cast_to=AccountUsage,
+        )
+
 
 class AsyncAccountsResource(AsyncAPIResource):
     @cached_property
@@ -649,6 +714,63 @@ class AsyncAccountsResource(AsyncAPIResource):
             cast_to=AccountStatus,
         )
 
+    async def retrieve_usage(
+        self,
+        account_id: str,
+        *,
+        end_time: Union[str, datetime],
+        start_time: Union[str, datetime],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AccountUsage:
+        """
+        Returns priced usage for an account between `start_time` (inclusive) and
+        `end_time` (exclusive).
+
+        Both times must be whole UTC minutes and must fall within the last year. The
+        window may span at most 90 days. Prices use the project's current plan rates.
+        Phone number, campaign, and recording storage charges are included when their
+        billing time falls in the window.
+
+        Args:
+          account_id: ID of the account.
+
+          end_time: Exclusive end of the window. Must be a whole UTC minute.
+
+          start_time: Inclusive start of the window. Must be a whole UTC minute.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return await self._get(
+            path_template("/accounts/{account_id}/usage", account_id=account_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "end_time": end_time,
+                        "start_time": start_time,
+                    },
+                    account_retrieve_usage_params.AccountRetrieveUsageParams,
+                ),
+            ),
+            cast_to=AccountUsage,
+        )
+
 
 class AccountsResourceWithRawResponse:
     def __init__(self, accounts: AccountsResource) -> None:
@@ -671,6 +793,9 @@ class AccountsResourceWithRawResponse:
         )
         self.retrieve_status = to_raw_response_wrapper(
             accounts.retrieve_status,
+        )
+        self.retrieve_usage = to_raw_response_wrapper(
+            accounts.retrieve_usage,
         )
 
 
@@ -696,6 +821,9 @@ class AsyncAccountsResourceWithRawResponse:
         self.retrieve_status = async_to_raw_response_wrapper(
             accounts.retrieve_status,
         )
+        self.retrieve_usage = async_to_raw_response_wrapper(
+            accounts.retrieve_usage,
+        )
 
 
 class AccountsResourceWithStreamingResponse:
@@ -720,6 +848,9 @@ class AccountsResourceWithStreamingResponse:
         self.retrieve_status = to_streamed_response_wrapper(
             accounts.retrieve_status,
         )
+        self.retrieve_usage = to_streamed_response_wrapper(
+            accounts.retrieve_usage,
+        )
 
 
 class AsyncAccountsResourceWithStreamingResponse:
@@ -743,4 +874,7 @@ class AsyncAccountsResourceWithStreamingResponse:
         )
         self.retrieve_status = async_to_streamed_response_wrapper(
             accounts.retrieve_status,
+        )
+        self.retrieve_usage = async_to_streamed_response_wrapper(
+            accounts.retrieve_usage,
         )

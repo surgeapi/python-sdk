@@ -89,6 +89,14 @@ from .verifications import (
     VerificationsResourceWithStreamingResponse,
     AsyncVerificationsResourceWithStreamingResponse,
 )
+from .blocked_contacts import (
+    BlockedContactsResource,
+    AsyncBlockedContactsResource,
+    BlockedContactsResourceWithRawResponse,
+    AsyncBlockedContactsResourceWithRawResponse,
+    BlockedContactsResourceWithStreamingResponse,
+    AsyncBlockedContactsResourceWithStreamingResponse,
+)
 from .toll_free_campaigns import (
     TollFreeCampaignsResource,
     AsyncTollFreeCampaignsResource,
@@ -123,6 +131,12 @@ __all__ = [
     "AsyncBlastsResourceWithRawResponse",
     "BlastsResourceWithStreamingResponse",
     "AsyncBlastsResourceWithStreamingResponse",
+    "BlockedContactsResource",
+    "AsyncBlockedContactsResource",
+    "BlockedContactsResourceWithRawResponse",
+    "AsyncBlockedContactsResourceWithRawResponse",
+    "BlockedContactsResourceWithStreamingResponse",
+    "AsyncBlockedContactsResourceWithStreamingResponse",
     "CampaignsResource",
     "AsyncCampaignsResource",
     "CampaignsResourceWithRawResponse",

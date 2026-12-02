@@ -34,6 +34,7 @@ class TestRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.recordings.with_raw_response.retrieve(
             "rec_01kfyc9dgdec1avkgs7tng8htg",
         )
@@ -86,6 +87,7 @@ class TestRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.recordings.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -128,6 +130,7 @@ class TestRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_delete(self, client: Surge) -> None:
+
         response = client.recordings.with_raw_response.delete(
             "rec_01kfyc9dgdec1avkgs7tng8htg",
         )
@@ -170,6 +173,7 @@ class TestRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_get_file(self, client: Surge) -> None:
+
         response = client.recordings.with_raw_response.get_file(
             "rec_01kfyc9dgdec1avkgs7tng8htg",
         )
@@ -218,6 +222,7 @@ class TestAsyncRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.recordings.with_raw_response.retrieve(
             "rec_01kfyc9dgdec1avkgs7tng8htg",
         )
@@ -270,6 +275,7 @@ class TestAsyncRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.recordings.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -312,6 +318,7 @@ class TestAsyncRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.recordings.with_raw_response.delete(
             "rec_01kfyc9dgdec1avkgs7tng8htg",
         )
@@ -354,6 +361,7 @@ class TestAsyncRecordings:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_get_file(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.recordings.with_raw_response.get_file(
             "rec_01kfyc9dgdec1avkgs7tng8htg",
         )

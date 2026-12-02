@@ -9,7 +9,7 @@ from surge.types import Error
 Types:
 
 ```python
-from surge.types import Account, AccountStatus, Organization
+from surge.types import Account, AccountStatus, AccountUsage, Organization
 ```
 
 Methods:
@@ -20,6 +20,7 @@ Methods:
 - <code title="get /accounts">client.accounts.<a href="./src/surge/resources/accounts.py">list</a>(\*\*<a href="src/surge/types/account_list_params.py">params</a>) -> <a href="./src/surge/types/account.py">SyncCursor[Account]</a></code>
 - <code title="delete /accounts/{id}">client.accounts.<a href="./src/surge/resources/accounts.py">archive</a>(id) -> <a href="./src/surge/types/account.py">Account</a></code>
 - <code title="get /accounts/{account_id}/status">client.accounts.<a href="./src/surge/resources/accounts.py">retrieve_status</a>(account_id, \*\*<a href="src/surge/types/account_retrieve_status_params.py">params</a>) -> <a href="./src/surge/types/account_status.py">AccountStatus</a></code>
+- <code title="get /accounts/{account_id}/usage">client.accounts.<a href="./src/surge/resources/accounts.py">retrieve_usage</a>(account_id, \*\*<a href="src/surge/types/account_retrieve_usage_params.py">params</a>) -> <a href="./src/surge/types/account_usage.py">AccountUsage</a></code>
 
 # Attachments
 
@@ -58,6 +59,20 @@ from surge.types import Blast
 Methods:
 
 - <code title="post /accounts/{account_id}/blasts">client.blasts.<a href="./src/surge/resources/blasts.py">create</a>(account_id, \*\*<a href="src/surge/types/blast_create_params.py">params</a>) -> <a href="./src/surge/types/blast.py">Blast</a></code>
+
+# BlockedContacts
+
+Types:
+
+```python
+from surge.types import BlockedContact
+```
+
+Methods:
+
+- <code title="post /accounts/{account_id}/blocked_contacts">client.blocked_contacts.<a href="./src/surge/resources/blocked_contacts.py">create</a>(account_id, \*\*<a href="src/surge/types/blocked_contact_create_params.py">params</a>) -> <a href="./src/surge/types/blocked_contact.py">BlockedContact</a></code>
+- <code title="get /accounts/{account_id}/blocked_contacts">client.blocked_contacts.<a href="./src/surge/resources/blocked_contacts.py">list</a>(account_id, \*\*<a href="src/surge/types/blocked_contact_list_params.py">params</a>) -> <a href="./src/surge/types/blocked_contact.py">SyncCursor[BlockedContact]</a></code>
+- <code title="delete /blocked_contacts/{id}">client.blocked_contacts.<a href="./src/surge/resources/blocked_contacts.py">delete</a>(id) -> <a href="./src/surge/types/blocked_contact.py">BlockedContact</a></code>
 
 # Campaigns
 
@@ -193,6 +208,7 @@ Types:
 ```python
 from surge.types import (
     CallEndedWebhookEvent,
+    CallFlowEventCreatedWebhookEvent,
     CampaignApprovedWebhookEvent,
     CampaignRejectedWebhookEvent,
     CampaignSubmittedWebhookEvent,

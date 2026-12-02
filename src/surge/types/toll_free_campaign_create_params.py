@@ -10,11 +10,11 @@ from .._types import SequenceNotStr
 __all__ = [
     "TollFreeCampaignCreateParams",
     "ConsentFlow",
-    "ConsentFlowUnionMember0",
-    "ConsentFlowUnionMember1",
-    "ConsentFlowUnionMember1Screenshot",
-    "ConsentFlowUnionMember2",
-    "ConsentFlowUnionMember3",
+    "ConsentFlowVerbal",
+    "ConsentFlowWebForm",
+    "ConsentFlowWebFormScreenshot",
+    "ConsentFlowText",
+    "ConsentFlowPaperForm",
 ]
 
 
@@ -57,13 +57,13 @@ class TollFreeCampaignCreateParams(TypedDict, total=False):
     includes: List[Literal["age_gated"]]
 
 
-class ConsentFlowUnionMember0(TypedDict, total=False):
+class ConsentFlowVerbal(TypedDict, total=False):
     script: Required[str]
 
     type: Required[Literal["verbal"]]
 
 
-class ConsentFlowUnionMember1Screenshot(TypedDict, total=False):
+class ConsentFlowWebFormScreenshot(TypedDict, total=False):
     reason: Required[Literal["behind_login", "under_construction", "other"]]
 
     urls: Required[SequenceNotStr[str]]
@@ -71,17 +71,17 @@ class ConsentFlowUnionMember1Screenshot(TypedDict, total=False):
     reason_other: str
 
 
-class ConsentFlowUnionMember1(TypedDict, total=False):
+class ConsentFlowWebForm(TypedDict, total=False):
     owner: Required[Literal["brand", "platform"]]
 
     type: Required[Literal["web_form"]]
 
     form_url: str
 
-    screenshot: ConsentFlowUnionMember1Screenshot
+    screenshot: ConsentFlowWebFormScreenshot
 
 
-class ConsentFlowUnionMember2(TypedDict, total=False):
+class ConsentFlowText(TypedDict, total=False):
     file_urls: Required[SequenceNotStr[str]]
 
     type: Required[Literal["text"]]
@@ -89,12 +89,10 @@ class ConsentFlowUnionMember2(TypedDict, total=False):
     keywords: SequenceNotStr[str]
 
 
-class ConsentFlowUnionMember3(TypedDict, total=False):
+class ConsentFlowPaperForm(TypedDict, total=False):
     file_urls: Required[SequenceNotStr[str]]
 
     type: Required[Literal["paper_form"]]
 
 
-ConsentFlow: TypeAlias = Union[
-    ConsentFlowUnionMember0, ConsentFlowUnionMember1, ConsentFlowUnionMember2, ConsentFlowUnionMember3
-]
+ConsentFlow: TypeAlias = Union[ConsentFlowVerbal, ConsentFlowWebForm, ConsentFlowText, ConsentFlowPaperForm]

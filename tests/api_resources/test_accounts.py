@@ -10,9 +10,11 @@ import pytest
 from surge import Surge, AsyncSurge
 from surge.types import (
     Account,
+    AccountUsage,
     AccountStatus,
 )
 from tests.utils import assert_matches_type
+from surge._utils import parse_datetime
 from surge.pagination import SyncCursor, AsyncCursor
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -73,6 +75,7 @@ class TestAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create(self, client: Surge) -> None:
+
         response = client.accounts.with_raw_response.create(
             name="Account #2840 - DT Precision Auto",
         )
@@ -107,6 +110,7 @@ class TestAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.accounts.with_raw_response.retrieve(
             "acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -191,6 +195,7 @@ class TestAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_update(self, client: Surge) -> None:
+
         response = client.accounts.with_raw_response.update(
             id="acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -240,6 +245,7 @@ class TestAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.accounts.with_raw_response.list()
 
         assert response.is_closed is True
@@ -270,6 +276,7 @@ class TestAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_archive(self, client: Surge) -> None:
+
         response = client.accounts.with_raw_response.archive(
             "acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -321,6 +328,7 @@ class TestAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve_status(self, client: Surge) -> None:
+
         response = client.accounts.with_raw_response.retrieve_status(
             account_id="acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -350,6 +358,57 @@ class TestAccounts:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.accounts.with_raw_response.retrieve_status(
                 account_id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_retrieve_usage(self, client: Surge) -> None:
+        account = client.accounts.retrieve_usage(
+            account_id="acct_01j9a43avnfqzbjfch6pygv1td",
+            end_time=parse_datetime("2026-04-09T16:03:00Z"),
+            start_time=parse_datetime("2026-04-09T15:03:00Z"),
+        )
+        assert_matches_type(AccountUsage, account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_retrieve_usage(self, client: Surge) -> None:
+
+        response = client.accounts.with_raw_response.retrieve_usage(
+            account_id="acct_01j9a43avnfqzbjfch6pygv1td",
+            end_time=parse_datetime("2026-04-09T16:03:00Z"),
+            start_time=parse_datetime("2026-04-09T15:03:00Z"),
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        account = response.parse()
+        assert_matches_type(AccountUsage, account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_retrieve_usage(self, client: Surge) -> None:
+        with client.accounts.with_streaming_response.retrieve_usage(
+            account_id="acct_01j9a43avnfqzbjfch6pygv1td",
+            end_time=parse_datetime("2026-04-09T16:03:00Z"),
+            start_time=parse_datetime("2026-04-09T15:03:00Z"),
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            account = response.parse()
+            assert_matches_type(AccountUsage, account, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_retrieve_usage(self, client: Surge) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+            client.accounts.with_raw_response.retrieve_usage(
+                account_id="",
+                end_time=parse_datetime("2026-04-09T16:03:00Z"),
+                start_time=parse_datetime("2026-04-09T15:03:00Z"),
             )
 
 
@@ -410,6 +469,7 @@ class TestAsyncAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.accounts.with_raw_response.create(
             name="Account #2840 - DT Precision Auto",
         )
@@ -444,6 +504,7 @@ class TestAsyncAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.accounts.with_raw_response.retrieve(
             "acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -528,6 +589,7 @@ class TestAsyncAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.accounts.with_raw_response.update(
             id="acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -577,6 +639,7 @@ class TestAsyncAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.accounts.with_raw_response.list()
 
         assert response.is_closed is True
@@ -607,6 +670,7 @@ class TestAsyncAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_archive(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.accounts.with_raw_response.archive(
             "acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -658,6 +722,7 @@ class TestAsyncAccounts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve_status(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.accounts.with_raw_response.retrieve_status(
             account_id="acct_01jpqjvfg9enpt7pyxd60pcmxj",
         )
@@ -687,4 +752,55 @@ class TestAsyncAccounts:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.accounts.with_raw_response.retrieve_status(
                 account_id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_retrieve_usage(self, async_client: AsyncSurge) -> None:
+        account = await async_client.accounts.retrieve_usage(
+            account_id="acct_01j9a43avnfqzbjfch6pygv1td",
+            end_time=parse_datetime("2026-04-09T16:03:00Z"),
+            start_time=parse_datetime("2026-04-09T15:03:00Z"),
+        )
+        assert_matches_type(AccountUsage, account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_retrieve_usage(self, async_client: AsyncSurge) -> None:
+
+        response = await async_client.accounts.with_raw_response.retrieve_usage(
+            account_id="acct_01j9a43avnfqzbjfch6pygv1td",
+            end_time=parse_datetime("2026-04-09T16:03:00Z"),
+            start_time=parse_datetime("2026-04-09T15:03:00Z"),
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        account = await response.parse()
+        assert_matches_type(AccountUsage, account, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_retrieve_usage(self, async_client: AsyncSurge) -> None:
+        async with async_client.accounts.with_streaming_response.retrieve_usage(
+            account_id="acct_01j9a43avnfqzbjfch6pygv1td",
+            end_time=parse_datetime("2026-04-09T16:03:00Z"),
+            start_time=parse_datetime("2026-04-09T15:03:00Z"),
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            account = await response.parse()
+            assert_matches_type(AccountUsage, account, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_retrieve_usage(self, async_client: AsyncSurge) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+            await async_client.accounts.with_raw_response.retrieve_usage(
+                account_id="",
+                end_time=parse_datetime("2026-04-09T16:03:00Z"),
+                start_time=parse_datetime("2026-04-09T15:03:00Z"),
             )

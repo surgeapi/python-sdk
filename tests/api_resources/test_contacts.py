@@ -44,6 +44,7 @@ class TestContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_create(self, client: Surge) -> None:
+
         response = client.contacts.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             phone_number="+18015551234",
@@ -89,6 +90,7 @@ class TestContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_retrieve(self, client: Surge) -> None:
+
         response = client.contacts.with_raw_response.retrieve(
             "ctc_01j9dy8mdzfn3r0e8x1tbdrdrf",
         )
@@ -146,6 +148,7 @@ class TestContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_update(self, client: Surge) -> None:
+
         response = client.contacts.with_raw_response.update(
             id="ctc_01j9dy8mdzfn3r0e8x1tbdrdrf",
             phone_number="+18015551234",
@@ -201,6 +204,7 @@ class TestContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     def test_raw_response_list(self, client: Surge) -> None:
+
         response = client.contacts.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )
@@ -264,6 +268,7 @@ class TestAsyncContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.contacts.with_raw_response.create(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
             phone_number="+18015551234",
@@ -309,6 +314,7 @@ class TestAsyncContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.contacts.with_raw_response.retrieve(
             "ctc_01j9dy8mdzfn3r0e8x1tbdrdrf",
         )
@@ -366,6 +372,7 @@ class TestAsyncContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.contacts.with_raw_response.update(
             id="ctc_01j9dy8mdzfn3r0e8x1tbdrdrf",
             phone_number="+18015551234",
@@ -421,6 +428,7 @@ class TestAsyncContacts:
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncSurge) -> None:
+
         response = await async_client.contacts.with_raw_response.list(
             account_id="acct_01j9a43avnfqzbjfch6pygv1td",
         )

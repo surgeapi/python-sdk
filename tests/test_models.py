@@ -631,6 +631,23 @@ def test_forwards_compat_model_dump_json_method() -> None:
             m.model_dump_json(warnings=False)
 
 
+@pytest.mark.skipif(not PYDANTIC_V1, reason="Pydantic v1 compatibility methods")
+@pytest.mark.parametrize("polymorphic_serialization", [None, False, True])
+def test_forwards_compat_polymorphic_serialization(polymorphic_serialization: Optional[bool]) -> None:
+    class Model(BaseModel):
+        foo: str
+
+    model = Model(foo="hello")
+    if polymorphic_serialization is None:
+        assert model.model_dump(polymorphic_serialization=None) == {"foo": "hello"}
+        assert json.loads(model.model_dump_json(polymorphic_serialization=None)) == {"foo": "hello"}
+    else:
+        with pytest.raises(ValueError, match="polymorphic_serialization is only supported in Pydantic v2"):
+            model.model_dump(polymorphic_serialization=polymorphic_serialization)
+        with pytest.raises(ValueError, match="polymorphic_serialization is only supported in Pydantic v2"):
+            model.model_dump_json(polymorphic_serialization=polymorphic_serialization)
+
+
 def test_type_compat() -> None:
     # our model type can be assigned to Pydantic's model type
 

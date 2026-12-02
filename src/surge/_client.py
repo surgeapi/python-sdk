@@ -47,6 +47,7 @@ if TYPE_CHECKING:
         attachments,
         phone_numbers,
         verifications,
+        blocked_contacts,
         toll_free_campaigns,
     )
     from .resources.users import UsersResource, AsyncUsersResource
@@ -61,6 +62,7 @@ if TYPE_CHECKING:
     from .resources.attachments import AttachmentsResource, AsyncAttachmentsResource
     from .resources.phone_numbers import PhoneNumbersResource, AsyncPhoneNumbersResource
     from .resources.verifications import VerificationsResource, AsyncVerificationsResource
+    from .resources.blocked_contacts import BlockedContactsResource, AsyncBlockedContactsResource
     from .resources.toll_free_campaigns import TollFreeCampaignsResource, AsyncTollFreeCampaignsResource
 
 __all__ = ["Timeout", "Transport", "ProxiesTypes", "RequestOptions", "Surge", "AsyncSurge", "Client", "AsyncClient"]
@@ -161,6 +163,12 @@ class Surge(SyncAPIClient):
         from .resources.blasts import BlastsResource
 
         return BlastsResource(self)
+
+    @cached_property
+    def blocked_contacts(self) -> BlockedContactsResource:
+        from .resources.blocked_contacts import BlockedContactsResource
+
+        return BlockedContactsResource(self)
 
     @cached_property
     def campaigns(self) -> CampaignsResource:
@@ -428,6 +436,12 @@ class AsyncSurge(AsyncAPIClient):
         return AsyncBlastsResource(self)
 
     @cached_property
+    def blocked_contacts(self) -> AsyncBlockedContactsResource:
+        from .resources.blocked_contacts import AsyncBlockedContactsResource
+
+        return AsyncBlockedContactsResource(self)
+
+    @cached_property
     def campaigns(self) -> AsyncCampaignsResource:
         from .resources.campaigns import AsyncCampaignsResource
 
@@ -627,6 +641,12 @@ class SurgeWithRawResponse:
         return BlastsResourceWithRawResponse(self._client.blasts)
 
     @cached_property
+    def blocked_contacts(self) -> blocked_contacts.BlockedContactsResourceWithRawResponse:
+        from .resources.blocked_contacts import BlockedContactsResourceWithRawResponse
+
+        return BlockedContactsResourceWithRawResponse(self._client.blocked_contacts)
+
+    @cached_property
     def campaigns(self) -> campaigns.CampaignsResourceWithRawResponse:
         from .resources.campaigns import CampaignsResourceWithRawResponse
 
@@ -704,6 +724,12 @@ class AsyncSurgeWithRawResponse:
         from .resources.blasts import AsyncBlastsResourceWithRawResponse
 
         return AsyncBlastsResourceWithRawResponse(self._client.blasts)
+
+    @cached_property
+    def blocked_contacts(self) -> blocked_contacts.AsyncBlockedContactsResourceWithRawResponse:
+        from .resources.blocked_contacts import AsyncBlockedContactsResourceWithRawResponse
+
+        return AsyncBlockedContactsResourceWithRawResponse(self._client.blocked_contacts)
 
     @cached_property
     def campaigns(self) -> campaigns.AsyncCampaignsResourceWithRawResponse:
@@ -785,6 +811,12 @@ class SurgeWithStreamedResponse:
         return BlastsResourceWithStreamingResponse(self._client.blasts)
 
     @cached_property
+    def blocked_contacts(self) -> blocked_contacts.BlockedContactsResourceWithStreamingResponse:
+        from .resources.blocked_contacts import BlockedContactsResourceWithStreamingResponse
+
+        return BlockedContactsResourceWithStreamingResponse(self._client.blocked_contacts)
+
+    @cached_property
     def campaigns(self) -> campaigns.CampaignsResourceWithStreamingResponse:
         from .resources.campaigns import CampaignsResourceWithStreamingResponse
 
@@ -862,6 +894,12 @@ class AsyncSurgeWithStreamedResponse:
         from .resources.blasts import AsyncBlastsResourceWithStreamingResponse
 
         return AsyncBlastsResourceWithStreamingResponse(self._client.blasts)
+
+    @cached_property
+    def blocked_contacts(self) -> blocked_contacts.AsyncBlockedContactsResourceWithStreamingResponse:
+        from .resources.blocked_contacts import AsyncBlockedContactsResourceWithStreamingResponse
+
+        return AsyncBlockedContactsResourceWithStreamingResponse(self._client.blocked_contacts)
 
     @cached_property
     def campaigns(self) -> campaigns.AsyncCampaignsResourceWithStreamingResponse:

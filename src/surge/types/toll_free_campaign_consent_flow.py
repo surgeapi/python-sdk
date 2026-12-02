@@ -7,47 +7,47 @@ from .._models import BaseModel
 
 __all__ = [
     "TollFreeCampaignConsentFlow",
-    "UnionMember0",
-    "UnionMember1",
-    "UnionMember2",
-    "UnionMember2Screenshot",
-    "UnionMember3",
-    "Type",
+    "Verbal",
+    "WebForm",
+    "WebFormScreenshot",
+    "WebFormScreenshotScreenshot",
+    "Text",
+    "PaperForm",
 ]
 
 
-class UnionMember0(BaseModel):
+class Verbal(BaseModel):
     script: str
 
     type: Literal["verbal"]
 
 
-class UnionMember1(BaseModel):
+class WebForm(BaseModel):
     form_url: str
 
     type: Literal["web_form"]
 
 
-class UnionMember2Screenshot(BaseModel):
+class WebFormScreenshotScreenshot(BaseModel):
     reason: Literal["behind_login", "under_construction", "other"]
 
     reason_other: Optional[str] = None
 
 
-class UnionMember2(BaseModel):
-    screenshot: UnionMember2Screenshot
+class WebFormScreenshot(BaseModel):
+    screenshot: WebFormScreenshotScreenshot
 
     type: Literal["web_form"]
 
 
-class UnionMember3(BaseModel):
+class Text(BaseModel):
     type: Literal["text"]
 
     keywords: Optional[List[str]] = None
 
 
-class Type(BaseModel):
+class PaperForm(BaseModel):
     type: Literal["paper_form"]
 
 
-TollFreeCampaignConsentFlow: TypeAlias = Union[UnionMember0, UnionMember1, UnionMember2, UnionMember3, Type]
+TollFreeCampaignConsentFlow: TypeAlias = Union[Verbal, WebForm, WebFormScreenshot, Text, PaperForm]

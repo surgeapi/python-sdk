@@ -10,11 +10,14 @@ __all__ = ["PhoneNumberListAvailableNumbersResponse"]
 class PhoneNumberListAvailableNumbersResponse(BaseModel):
     """A phone number available for purchase from Surge inventory"""
 
-    country: Literal["US", "CA"]
+    country: Literal["US", "CA", "AU"]
     """ISO country code for the phone number"""
 
     number: str
     """The phone number in E.164 format"""
 
-    type: Literal["local", "toll_free"]
-    """Whether the phone number is local or toll-free"""
+    type: Literal["local", "toll_free", "mobile"]
+    """The inventory type of the available phone number.
+
+    Purchased Australian mobile numbers use the local type.
+    """
