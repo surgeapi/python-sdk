@@ -209,6 +209,9 @@ Types:
 from surge.types import (
     CallEndedWebhookEvent,
     CallFlowEventCreatedWebhookEvent,
+    CallerIDNameApprovedWebhookEvent,
+    CallerIDNameRejectedWebhookEvent,
+    CallerIDNameSubmittedWebhookEvent,
     CampaignApprovedWebhookEvent,
     CampaignRejectedWebhookEvent,
     CampaignSubmittedWebhookEvent,

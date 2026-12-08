@@ -22,6 +22,9 @@ from .conversation_created_webhook_event import ConversationCreatedWebhookEvent
 from .number_import_failed_webhook_event import NumberImportFailedWebhookEvent
 from .phone_number_imported_webhook_event import PhoneNumberImportedWebhookEvent
 from .call_flow_event_created_webhook_event import CallFlowEventCreatedWebhookEvent
+from .caller_id_name_approved_webhook_event import CallerIDNameApprovedWebhookEvent
+from .caller_id_name_rejected_webhook_event import CallerIDNameRejectedWebhookEvent
+from .caller_id_name_submitted_webhook_event import CallerIDNameSubmittedWebhookEvent
 from .phone_number_attached_to_campaign_webhook_event import PhoneNumberAttachedToCampaignWebhookEvent
 
 __all__ = ["UnwrapWebhookEvent"]
@@ -30,6 +33,9 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
     Union[
         CallEndedWebhookEvent,
         CallFlowEventCreatedWebhookEvent,
+        CallerIDNameApprovedWebhookEvent,
+        CallerIDNameRejectedWebhookEvent,
+        CallerIDNameSubmittedWebhookEvent,
         CampaignApprovedWebhookEvent,
         CampaignRejectedWebhookEvent,
         CampaignSubmittedWebhookEvent,

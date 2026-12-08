@@ -108,8 +108,8 @@ class PhoneNumbersResource(SyncAPIResource):
           id: The ID of the phone number to update.
 
           caller_id_name_id: The outbound caller ID name registration ID (`cin_...`) from the same account.
-              Use null to clear the assignment. Assignment requires an eligible local number
-              that is active, fully provisioned, and unreleased.
+              Use null to clear the assignment. Assignment requires an eligible US local
+              number that is active, fully provisioned, and unreleased.
 
           campaign_id: Campaign ID to attach this number to (`cpn_...`).
 
@@ -464,8 +464,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
           id: The ID of the phone number to update.
 
           caller_id_name_id: The outbound caller ID name registration ID (`cin_...`) from the same account.
-              Use null to clear the assignment. Assignment requires an eligible local number
-              that is active, fully provisioned, and unreleased.
+              Use null to clear the assignment. Assignment requires an eligible US local
+              number that is active, fully provisioned, and unreleased.
 
           campaign_id: Campaign ID to attach this number to (`cpn_...`).
 
