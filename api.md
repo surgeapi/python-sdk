@@ -221,6 +221,7 @@ from surge.types import (
     MessageFailedWebhookEvent,
     MessageReceivedWebhookEvent,
     MessageSentWebhookEvent,
+    NumberImportFailedWebhookEvent,
     PhoneNumberAttachedToCampaignWebhookEvent,
     PhoneNumberImportedWebhookEvent,
     RecordingCompletedWebhookEvent,

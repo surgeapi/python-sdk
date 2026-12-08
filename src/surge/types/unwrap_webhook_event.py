@@ -19,6 +19,7 @@ from .campaign_submitted_webhook_event import CampaignSubmittedWebhookEvent
 from .voicemail_received_webhook_event import VoicemailReceivedWebhookEvent
 from .recording_completed_webhook_event import RecordingCompletedWebhookEvent
 from .conversation_created_webhook_event import ConversationCreatedWebhookEvent
+from .number_import_failed_webhook_event import NumberImportFailedWebhookEvent
 from .phone_number_imported_webhook_event import PhoneNumberImportedWebhookEvent
 from .call_flow_event_created_webhook_event import CallFlowEventCreatedWebhookEvent
 from .phone_number_attached_to_campaign_webhook_event import PhoneNumberAttachedToCampaignWebhookEvent
@@ -41,6 +42,7 @@ UnwrapWebhookEvent: TypeAlias = Annotated[
         MessageFailedWebhookEvent,
         MessageReceivedWebhookEvent,
         MessageSentWebhookEvent,
+        NumberImportFailedWebhookEvent,
         PhoneNumberAttachedToCampaignWebhookEvent,
         PhoneNumberImportedWebhookEvent,
         RecordingCompletedWebhookEvent,
