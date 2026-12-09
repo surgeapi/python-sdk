@@ -6,7 +6,6 @@
 ### Features
 
 * **api:** add caller ID name webhooks and clarify US eligibility ([b9659b4](https://github.com/surgeapi/python-sdk/commit/b9659b42a4449e118e6a13aec27b9ff6e69c7821))
-* **api:** add import failure and caller ID name webhooks ([#55](https://github.com/surgeapi/python-sdk/issues/55)) ([3fd2f53](https://github.com/surgeapi/python-sdk/commit/3fd2f5333a43274d56ed519372a2fd12882ca5fc))
 * **api:** add the number import failure webhook ([4c56308](https://github.com/surgeapi/python-sdk/commit/4c56308adef02f2bb9862bc20b90af84c319118c))
 
 ## [0.30.0](https://github.com/surgeapi/python-sdk/compare/v0.29.0...v0.30.0) (2026-11-13)
