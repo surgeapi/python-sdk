@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.31.0](https://github.com/surgeapi/python-sdk/compare/v0.30.0...v0.31.0) (2026-12-09)
+
+
+### Features
+
+* **api:** add caller ID name webhooks and clarify US eligibility ([b9659b4](https://github.com/surgeapi/python-sdk/commit/b9659b42a4449e118e6a13aec27b9ff6e69c7821))
+* **api:** add the number import failure webhook ([4c56308](https://github.com/surgeapi/python-sdk/commit/4c56308adef02f2bb9862bc20b90af84c319118c))
+
 ## [0.30.0](https://github.com/surgeapi/python-sdk/compare/v0.29.0...v0.30.0) (2026-11-13)
 
 ### ⚠ BREAKING CHANGES
